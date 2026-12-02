@@ -148,8 +148,10 @@ namespace TraxCombat.Core
         /// PerfectStrikeMinMultiplier / PerfectStrikeMaxMultiplier retired for the weapon-direction multipliers (<c>DropRetiredPerfectStrikeKeys</c>), 31 = step 113
         /// (Toni's training field 2026-11-11: "now he doesn't reel" - the opening's reel ran out before the perfect strike landed): OpeningReelBaseSeconds
         /// 0.8 → 2.0, OpeningReelPerChainSeconds 0.3 → 0.25, OpeningReelMaxSeconds 2.0 → 2.5 in a format 29-30 file still holding them (step 106a2's keys);
-        /// a tuned value kept and noted; OpeningHoldOnParry is a new key.</summary>
-        public const int FormatVersion = 31;
+        /// a tuned value kept and noted; OpeningHoldOnParry is a new key, 32 = Toni 2026-12-02 ("troops overuse their spears even 1:1"):
+        /// SpearPreferenceEnabled true → false in any older file - the game's own weapon choice until the back rank is read from where men stand
+        /// (a switch's hand-set true is not told apart, so it is moved once).</summary>
+        public const int FormatVersion = 32;
 
         /// <summary>The meta key holding <see cref="FormatVersion"/> - not a setting.</summary>
         public const string VersionKey = "ConfigVersion";
@@ -672,6 +674,14 @@ namespace TraxCombat.Core
                 MoveOrKeepIfMoved(read, SettingsSchema.OpeningReelBaseSeconds, 0.8, reel + " - his reel from an opening 2 s", from, defaultOf);
                 MoveOrKeepIfMoved(read, SettingsSchema.OpeningReelPerChainSeconds, 0.3, reel + " - + 0.25 s for every earlier link", from, defaultOf);
                 MoveOrKeepIfMoved(read, SettingsSchema.OpeningReelMaxSeconds, 2.0, reel + " - at most 2.5 s", from, defaultOf);
+            }
+            if (from < 32)
+            {
+                // Toni 2026-12-02 ("the troops overuse their spears even when 1:1"): step 76's back rank is read from the formation SLOT, so a
+                // man fighting 1:1 in a broken wall kept the spear (his 20:00 battle: 93% of the time "back rank", 0 flips); the game's own choice
+                // for now - a switch's hand-set true is not told apart, so it is moved once
+                MoveOldDefault(read, SettingsSchema.SpearPreferenceEnabled, 1,
+                    "Toni: troops kept their spears even fighting 1:1 - the game's own weapon choice for now", from, defaultOf);
             }
             // format 17 (step 78b) moved the lull's LullRecover*Percent 10 / 15 / 20 → 20 / 25 / 30; step 78c removed the lull and its keys, so a
             // format 16 file's are dropped below with the rest of them - nothing to move any more (78c kept format 17; step 80 made it 18)

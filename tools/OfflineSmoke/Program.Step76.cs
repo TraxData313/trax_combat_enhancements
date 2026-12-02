@@ -185,6 +185,8 @@ namespace TraxCombat.Tools
                 SettingsSchema.ThrustsPassPolearmsOnly, SettingsSchema.FriendlyHitStunSeconds,
             })
                 S.Set(p, p.Default, SettingSources.File);
+            // ships OFF since 2026-12-02 (Toni: spears kept even 1:1 - config format 32); the smoke still proves the system switched on
+            S.Set(SettingsSchema.SpearPreferenceEnabled, true, SettingSources.File);
         }
 
         private static TraxAgentStatModel SpearStatTop()

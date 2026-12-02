@@ -52,13 +52,13 @@ public class Step113Tests
     [InlineData(30)]
     public void Format_31_moves_an_untouched_reel_once_and_keeps_a_tuned_one(int from)
     {
-        Assert.Equal(31, ConfigFile.FormatVersion);
+        Assert.Equal(32, ConfigFile.FormatVersion);
         var read = ConfigFile.Read("{ \"ConfigVersion\": " + from + ", \"OpeningReelBaseSeconds\": 0.8, \"OpeningReelPerChainSeconds\": 0.3, \"OpeningReelMaxSeconds\": 2.0 }");
         var notes = ConfigFile.Migrate(read, Shipped);
         Assert.Equal(2.0, read.Values["OpeningReelBaseSeconds"], 9);
         Assert.Equal(0.25, read.Values["OpeningReelPerChainSeconds"], 9);
         Assert.Equal(2.5, read.Values["OpeningReelMaxSeconds"], 9);
-        Assert.Contains(notes, n => n.StartsWith("OpeningReelBaseSeconds: 0.8 → 2.0 (format " + from + " → 31, the old default; step 113", StringComparison.Ordinal));
+        Assert.Contains(notes, n => n.StartsWith("OpeningReelBaseSeconds: 0.8 → 2.0 (format " + from + " → 32, the old default; step 113", StringComparison.Ordinal));
         // a tuned value is kept and said once
         var mine = ConfigFile.Read("{ \"ConfigVersion\": " + from + ", \"OpeningReelBaseSeconds\": 1.2 }");
         var kept = ConfigFile.Migrate(mine, Shipped);

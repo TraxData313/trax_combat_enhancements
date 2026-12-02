@@ -152,7 +152,7 @@
   // - and a man facing only spears keeps his. Both sides, never you. Off: the game's own choice
   // (most men draw their sword at once). The numbers: Advanced page, Battle pace (AI).
   // (true or false)
-  "SpearPreferenceEnabled": true,
+  "SpearPreferenceEnabled": false,
 
   // AI soldiers on foot fighting an enemy LINE - a shield wall, a line or a block whose men
   // hold their places - press against its front instead of walking past it: no stepping round

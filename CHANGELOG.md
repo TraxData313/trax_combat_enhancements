@@ -7,7 +7,7 @@ and date, and a fresh empty [Unreleased] goes on top.
 
 ## [Unreleased]
 
-- Nothing new yet.
+- Spearmen use the game's own weapon choice again: "Spearmen keep their spears" is now off by default (and switched off once in existing settings), because men kept their spears even in close 1-on-1 fights. You can turn it back on in the settings. (2026-12-02)
 
 ## [v1.6.0] - 2026-11-14
 
